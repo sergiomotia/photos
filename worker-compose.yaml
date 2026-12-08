@@ -13,10 +13,8 @@ containers:
     version: "0.2.8"
     config_override:
       buckets:
-        originals:
-          provider: local
-        thumbs:
-          provider: local
+        originals: {}
+        thumbs: {}
 
   # Thumbnails are made in the queue "thumbnails", one at a time per replica.
   queue:
