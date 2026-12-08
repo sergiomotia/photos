@@ -1,0 +1,167 @@
+version: 1
+containers:
+  http:
+    worker: package://http
+    requested: 0.23.7
+    resolved:
+      name: http
+      version: 0.23.7
+      type: binary
+      artifacts:
+        aarch64-apple-darwin:
+          sha256: b1bce0f065bc66ffaf423a676efb0a628766f6a25406c5d5bd84f5acde8f3e22
+          url: https://api.workers.iii.dev/download/http/0.23.7/aarch64-apple-darwin
+        aarch64-pc-windows-msvc:
+          sha256: 3db1c59a7f968d9cbeca974fefaaf44baab27a6cd68accf2e1bc818b120cf394
+          url: https://api.workers.iii.dev/download/http/0.23.7/aarch64-pc-windows-msvc
+        aarch64-unknown-linux-gnu:
+          sha256: a5f0ceff890ea67d8626f5799cce6b972c2cc1a9418cdd76b8d02f85e2aaad57
+          url: https://api.workers.iii.dev/download/http/0.23.7/aarch64-unknown-linux-gnu
+        armv7-unknown-linux-gnueabihf:
+          sha256: 593bf02131a9bd5a7589b93a983538a51d407a0fae07f0380a0044f4a159db1d
+          url: https://api.workers.iii.dev/download/http/0.23.7/armv7-unknown-linux-gnueabihf
+        x86_64-apple-darwin:
+          sha256: 7583828a29906544cb78f83979373fbb7c88eed2e53f5b1461eaa462542ccde8
+          url: https://api.workers.iii.dev/download/http/0.23.7/x86_64-apple-darwin
+        x86_64-pc-windows-msvc:
+          sha256: 8f09e62d928fdc888fdf2a157e9993f30b74b2d7caefaa43792977b4d663f34d
+          url: https://api.workers.iii.dev/download/http/0.23.7/x86_64-pc-windows-msvc
+        x86_64-unknown-linux-gnu:
+          sha256: 57a94456a1de41236b381667f431877e6f869f223c494526c3951c8c0477b92d
+          url: https://api.workers.iii.dev/download/http/0.23.7/x86_64-unknown-linux-gnu
+        x86_64-unknown-linux-musl:
+          sha256: 76ea0eb08eef0694f8407f894cae1072b631e6b9d8b5f46ab122881f645ebf55
+          url: https://api.workers.iii.dev/download/http/0.23.7/x86_64-unknown-linux-musl
+      default_config:
+        concurrency_request_limit: 1024
+        cors:
+          allowed_methods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          - OPTIONS
+          allowed_origins:
+          - '*'
+        default_timeout: 30000
+        host: 0.0.0.0
+        port: 3111
+        webhook_listener: null
+  queue:
+    worker: package://queue
+    requested: 0.22.6
+    resolved:
+      name: queue
+      version: 0.22.6
+      type: binary
+      artifacts:
+        aarch64-apple-darwin:
+          sha256: d2477f613649d6bab72b851fbf7f30b65ad8198c4fb24283391aed9759be701d
+          url: https://api.workers.iii.dev/download/queue/0.22.6/aarch64-apple-darwin
+        aarch64-pc-windows-msvc:
+          sha256: ce68e83c92223c8f04616d16a495f6178253d4c6d32fa564fc080d64fc92ae78
+          url: https://api.workers.iii.dev/download/queue/0.22.6/aarch64-pc-windows-msvc
+        aarch64-unknown-linux-gnu:
+          sha256: 971aa0f2ed58b7b4c2ea6e55d16ae3a4badebdaaa8cb77862db18b66b2f9e754
+          url: https://api.workers.iii.dev/download/queue/0.22.6/aarch64-unknown-linux-gnu
+        armv7-unknown-linux-gnueabihf:
+          sha256: d8cdf15fb5ac432cfbdfab0fae11713791bb465cdbc6aa3a91479202abd554cf
+          url: https://api.workers.iii.dev/download/queue/0.22.6/armv7-unknown-linux-gnueabihf
+        x86_64-apple-darwin:
+          sha256: 1cfa17fc83f12ded2c37f468a1bc98f1ab9c5ac27347c923e5cb8d9d340c2007
+          url: https://api.workers.iii.dev/download/queue/0.22.6/x86_64-apple-darwin
+        x86_64-pc-windows-msvc:
+          sha256: c8443655ef63c5b7c85e7972422b5f3360495b8a9a376b48a7b249f5b42be161
+          url: https://api.workers.iii.dev/download/queue/0.22.6/x86_64-pc-windows-msvc
+        x86_64-unknown-linux-gnu:
+          sha256: 3442d18570bef4430fc367ffdfb926e39e89378b76571be688330702c3db8556
+          url: https://api.workers.iii.dev/download/queue/0.22.6/x86_64-unknown-linux-gnu
+        x86_64-unknown-linux-musl:
+          sha256: e02ebe35e3fb745219b50cbbc614e8c1f24ec6a8bb67b75104e43a0993ab1680
+          url: https://api.workers.iii.dev/download/queue/0.22.6/x86_64-unknown-linux-musl
+      default_config:
+        adapter:
+          config:
+            file_path: data/queue
+            save_interval_ms: 5000
+            store_method: file_based
+          name: builtin
+        subscriber_retention_ms: 30000
+  state:
+    worker: package://state
+    requested: 0.23.5
+    resolved:
+      name: state
+      version: 0.23.5
+      type: binary
+      artifacts:
+        aarch64-apple-darwin:
+          sha256: 545338825d5d910363be758408ed2eb77857642677a7cf9ebd61f7ebc1a2ca19
+          url: https://api.workers.iii.dev/download/state/0.23.5/aarch64-apple-darwin
+        aarch64-pc-windows-msvc:
+          sha256: 2e26b78ce7eb0ebc6dcc0b536767948ba6a8b4745c46edfd1d4d50f20740ffb4
+          url: https://api.workers.iii.dev/download/state/0.23.5/aarch64-pc-windows-msvc
+        aarch64-unknown-linux-gnu:
+          sha256: fb41fbc1c9d737af0e0e3b0601be8cc60fbca7e7d036dea9a1796d0b69a01187
+          url: https://api.workers.iii.dev/download/state/0.23.5/aarch64-unknown-linux-gnu
+        armv7-unknown-linux-gnueabihf:
+          sha256: cd5430c8a99f30979fe39764b9431807dbc8c76c38569777e128b7f5bf25e8f0
+          url: https://api.workers.iii.dev/download/state/0.23.5/armv7-unknown-linux-gnueabihf
+        x86_64-apple-darwin:
+          sha256: fb691adaba502b9395a9cbe318559dcace6ea1120f0c8a50c60f7a0965df2fc7
+          url: https://api.workers.iii.dev/download/state/0.23.5/x86_64-apple-darwin
+        x86_64-pc-windows-msvc:
+          sha256: a1a37bc5243404b1f825cd1d08e6b2ac345c97fbe772d94b2b3fcd8072d836ff
+          url: https://api.workers.iii.dev/download/state/0.23.5/x86_64-pc-windows-msvc
+        x86_64-unknown-linux-gnu:
+          sha256: b58c1396ca5d9cef3a028540c91d5e41094dd51d71cd80bc538a9066d7bfcac1
+          url: https://api.workers.iii.dev/download/state/0.23.5/x86_64-unknown-linux-gnu
+        x86_64-unknown-linux-musl:
+          sha256: 8a07ef6d3d10e43e64c4fa80cb7230baa99632a6b5f3c0674f881f595aebae9d
+          url: https://api.workers.iii.dev/download/state/0.23.5/x86_64-unknown-linux-musl
+      default_config:
+        adapter:
+          config:
+            store_method: file_based
+          name: kv
+  storage:
+    worker: package://storage
+    requested: 0.2.8
+    resolved:
+      name: storage
+      version: 0.2.8
+      type: binary
+      artifacts:
+        aarch64-apple-darwin:
+          sha256: 691fcdbb832780b63e18ed0e5c012ba27b9b3eb757c18fee60b9080be9b53f93
+          url: https://api.workers.iii.dev/download/storage/0.2.8/aarch64-apple-darwin
+        aarch64-pc-windows-msvc:
+          sha256: 8ab67323f06730426efbb31281dbe1f7344ce0577e5b0927182f0c84c4894e24
+          url: https://api.workers.iii.dev/download/storage/0.2.8/aarch64-pc-windows-msvc
+        aarch64-unknown-linux-gnu:
+          sha256: 2de55b7d069a7bce67124a0af3db596612d22625508f81421f65ecba3c69d3b7
+          url: https://api.workers.iii.dev/download/storage/0.2.8/aarch64-unknown-linux-gnu
+        armv7-unknown-linux-gnueabihf:
+          sha256: 5a3282befd1d0b1a42c26e44ac3675d9bdd2ed0ba2ec81c02fa898f068fb61fa
+          url: https://api.workers.iii.dev/download/storage/0.2.8/armv7-unknown-linux-gnueabihf
+        x86_64-apple-darwin:
+          sha256: f5a856b86e6b8ff1e7e8c3909be2ea2e82e22a3f311a215716c47119cefca53a
+          url: https://api.workers.iii.dev/download/storage/0.2.8/x86_64-apple-darwin
+        x86_64-pc-windows-msvc:
+          sha256: 75486aeee6cf25490be3f0547a87873467e866798c609d66ed18d5dc865aa775
+          url: https://api.workers.iii.dev/download/storage/0.2.8/x86_64-pc-windows-msvc
+        x86_64-unknown-linux-gnu:
+          sha256: d94127df56d3aaac827a105939d925ed41508a09a0ab2752be21f4364a8c01ba
+          url: https://api.workers.iii.dev/download/storage/0.2.8/x86_64-unknown-linux-gnu
+        x86_64-unknown-linux-musl:
+          sha256: 9d1579d4ca9280b344beddb46009cce97934d29003836437fad84120622451cd
+          url: https://api.workers.iii.dev/download/storage/0.2.8/x86_64-unknown-linux-musl
+      default_config:
+        buckets:
+          scratch:
+            provider: local
+        providers:
+          local:
+            data_dir: data/storage
+            http:
+              bind_address: 127.0.0.1:0

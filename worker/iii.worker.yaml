@@ -1,0 +1,4 @@
+name: photos
+description: Takes uploads and makes their thumbnails.
+scripts:
+  start: python main.py

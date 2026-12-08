@@ -1,0 +1,37 @@
+# photos: upload a picture, get a thumbnail made in the background.
+startup_timeout: 2m
+stop_timeout: 10s
+
+containers:
+  http:
+    worker: package://http
+    version: "0.23.7"
+
+  # Two buckets: what people upload, and the thumbnails made from it.
+  storage:
+    worker: package://storage
+    version: "0.2.8"
+    config_override:
+      buckets:
+        originals:
+          provider: local
+        thumbs:
+          provider: local
+
+  # Thumbnails are made in the queue "thumbnails", one at a time per replica.
+  queue:
+    worker: package://queue
+    version: "0.22.6"
+    config_override:
+      queue_configs:
+        thumbnails:
+          concurrency: 1
+
+  # Each photo's name and status.
+  state:
+    worker: package://state
+    version: "0.23.5"
+
+  photos:
+    worker: path://./worker
+    start_after: [http, storage, queue, state]
